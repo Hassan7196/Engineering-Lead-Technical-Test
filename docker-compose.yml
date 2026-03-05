@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    image: doc-qa-api:latest
+    container_name: doc-qa-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Pulls ANTHROPIC_API_KEY from a local .env if present; otherwise the
+      # mock LLM is used.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-4-5-20251001}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/all-MiniLM-L6-v2}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    restart: unless-stopped
